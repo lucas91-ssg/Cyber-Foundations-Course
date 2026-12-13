@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>Cyber Foundations — Offline Course | بنیادهای سایبری</title>
+<meta name="description" content="Offline-first cybersecurity foundations course in English and Dari, for low-bandwidth environments.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f5f5f4;--card:#fff;--ink:#1c1917;--mut:#57534e;--line:#e7e5e4;--teal:#0f766e;--amber:#b45309;--amberbg:#fef3c7;--ok:#15803d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Naskh Arabic',sans-serif;line-height:1.7;padding-bottom:70px}
+html[dir="rtl"] body{font-family:'Noto Naskh Arabic',system-ui,sans-serif}
+header{position:sticky;top:0;background:var(--teal);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px;z-index:10}
+header b{font-size:16px}
+header .st{margin-inline-start:auto;font-size:11px;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px}
+#langB{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+h1{font-size:21px;margin-bottom:6px}h2{font-size:17px;margin:10px 0 6px}h3{font-size:15px;margin:8px 0 4px}
+p{margin:6px 0;font-size:14.5px}
+.mut{color:var(--mut);font-size:12.5px}
+.btn{display:inline-block;width:100%;text-align:center;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
+.btn.gh{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:10}
+nav button{flex:1;border:0;background:none;padding:9px 2px;font-size:10px;color:var(--mut);cursor:pointer}
+nav button.on{color:var(--teal);font-weight:800}
+nav button .i{display:block;font-size:18px}
+.vslot{border:2px dashed var(--amber);background:var(--amberbg);border-radius:12px;padding:14px;margin:10px 0;text-align:center;color:var(--amber);font-weight:700;font-size:13px}
+.vslot video{width:100%;border-radius:8px;margin-top:8px}
+.aslot{border:2px dashed var(--teal);background:#f0fdfa;border-radius:12px;padding:12px;margin:10px 0;text-align:center;color:var(--teal);font-weight:700;font-size:13px}
+.pend-note{border-inline-start:4px solid var(--amber);background:var(--amberbg);padding:10px 12px;border-radius:8px;font-size:13px;margin:8px 0}
+.quiz{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.quiz .q{font-weight:700;font-size:14px;margin:8px 0 4px}
+.quiz button{display:block;width:100%;text-align:start;background:#fafaf9;border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin:4px 0;font-size:13.5px;cursor:pointer}
+.quiz button.ok{border-color:var(--ok);background:#f0fdf4}
+.quiz button.bad{border-color:#b91c1c;background:#fef2f2}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:#e7e5e4;color:#44403c}
+.tag.done{background:#dcfce7;color:var(--ok)}.tag.pend{background:var(--amberbg);color:var(--amber)}
+ul{padding-inline-start:20px;font-size:14px}li{margin:4px 0}
+.gloss td{padding:6px 4px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:top}
+@media print{header,nav,.noprint{display:none!important}body{padding:0;background:#fff}.card{border:0}}
+</style>
+</head>
+<body>
+<header><b>🛡 Cyber Foundations</b><button id="langB">دری</button><span class="st" id="netst">offline</span></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+"use strict";
+let L=localStorage.getItem("cf_lang")||"en";
+const pk=o=>(o&&o[L])|| (o&&o.en)||"";
+/* ===== UI i18n ===== */
+const UI={en:{home:"Home",lessons:"Lessons",workbook:"Workbook",kits:"Kits",videos:"Videos",progress:"Your progress",done:"lessons completed",report:"Report progress",howto:"How to use this app",week:"This week",openL:"Tap to open. All text works offline.",mark:"Mark as completed",completed:"Completed ✓",quiz:"Quiz",wb:"Workbook exercises (printable)",print:"Print / save as PDF",ans:"Show / hide answers",gloss:"Glossary EN → Dari",vslot:"VIDEO SLOT",waiting:"waiting for recording",ready:"READY",aslot:"AUDIO SLOT",mp3:"MP3 will be added here",kitsT:"Weekly kits",kitsSub:"Download once when signal exists. Then share offline forever.",share:"Copy Bluetooth-share instructions",protocol:"Sharing protocol",lib:"Video library",libSub:"Recorded by Lucas. Slots appear here the moment a clip is uploaded.",all:"All lessons",back:"← All lessons",pending:"Dari translation in progress by the Kabul study circle — English text below.",offline:"offline",online:"online",goal:"Our main goal",mods:"The six modules",copied:"Copied. Paste it in WhatsApp to Lucas:",use1:"Works with zero internet after first install.",use2:"Read lessons, do quizzes, print workbooks.",use3:"Video & audio slots fill as Lucas records them.",use4:"Pass the app file by Bluetooth / ShareIt.",wk1:"Mon: Kit arrives (under 10 MB).",wk2:"Wed: voice class, camera off.",wk3:"Sun: compiled voice answers."},
+da:{home:"خانه",lessons:"درس‌ها",workbook:"کتابچه تمرین",kits:"کیت‌ها",videos:"ویدیوها",progress:"پیشرفت شما",done:"درس تکمیل شد",report:"گزارش پیشرفت",howto:"چگونه استفاده کنیم",week:"این هفته",openL:"برای بازکردن بزنید. همه متن‌ها آفلاین کار می‌کنند.",mark:"تکمیل شد",completed:"تکمیل شد ✓",quiz:"آزمون",wb:"تمرین‌های قابل چاپ",print:"چاپ / ذخیره PDF",ans:"نمایش/پنهان جواب‌ها",gloss:"واژه‌نامه انگلیسی → دری",vslot:"جای ویدیو",waiting:"منتظر ضبط",ready:"آماده",aslot:"جای صدا",mp3:"فایل صوتی اینجا اضافه می‌شود",kitsT:"کیت‌های هفتگی",kitsSub:"یک بار با سیگنال دانلود کنید؛ بعد برای همیشه آفلاین.",share:"کپی دستور شریک‌سازی بلوتوث",protocol:"پروتکل شریک‌سازی",lib:"کتابخانه ویدیو",libSub:"ضبط توسط لوکاس؛ با آپلود هر کلیپ اینجا ظاهر می‌شود.",all:"همه درس‌ها",back:"← همه درس‌ها",pending:"ترجمه دری توسط حلقه مطالعاتی کابل در جریان است — متن انگلیسی پایین است.",offline:"آفلاین",online:"آنلاین",goal:"هدف اصلی ما",mods:"شش بخش",copied:"کپی شد. در واتساپ برای لوکاس بفرستید:",use1:"بعد از نصب اول، با صفر انترنت کار می‌کند.",use2:"درس بخوانید، آزمون بدهید، کتابچه چاپ کنید.",use3:"جای ویدیو و صدا پر می‌شود وقتی لوکاس ضبط کند.",use4:"فایل اپ را با بلوتوث / ShareIt پاس کنید.",wk1:"دوشنبه: کیت می‌رسد (کمتر از ۱۰ MB).",wk2:"چهارشنبه: صنف صوتی، بدون کمره.",wk3:"یکشنبه: جواب‌های صوتی جمع‌بندی شده."}};
+const T=k=>UI[L][k]||UI.en[k];
+/* ===== VIDEOS / AUDIOS (slots) ===== */
+const VIDEOS=[
+ {id:"v01",title:"Welcome: why this course exists (2 min)",file:null},
+ {id:"v02",title:"Lesson 1.1 — The CIA triad on a whiteboard (4 min)",file:null},
+ {id:"v03",title:"Lesson 1.2 — Threat vs vulnerability, real examples (4 min)",file:null},
+ {id:"v04",title:"Lesson 1.3 — Passwords: live demo of a passphrase (3 min)",file:null},
+ {id:"v05",title:"Lesson 1.4 — Phishing: dissecting a fake scholarship message (5 min)",file:null},
+ {id:"v06",title:"Lesson 1.5 — Backups with one USB stick, step by step (4 min)",file:null},
+ {id:"v07",title:"How to run a speaker-class in your room (3 min)",file:null}];
+const AUDIOS=[
+ {id:"a01",title:"Audio lesson 1.1 (MP3 32kbps)",file:null},
+ {id:"a02",title:"Audio lesson 1.2 (MP3 32kbps)",file:null},
+ {id:"a03",title:"Audio lesson 1.3 (MP3 32kbps)",file:null},
+ {id:"a04",title:"Audio lesson 1.4 (MP3 32kbps)",file:null},
+ {id:"a05",title:"Audio lesson 1.5 (MP3 32kbps)",file:null}];
+/* ===== CURSO EN + DA ===== */
+const COURSE=[
+{id:"m0",t:{en:"Module 0 — How this course works offline",da:"بخش ۰ — چگونه این کورس آفلاین کار می‌کند"},lessons:[
+ {id:"m0l1",t:{en:"0.1 The offline-first rule",da:"۰.۱ قانون «اول آفلاین»"},video:"v07",audio:null,
+  text:{en:"This course assumes your internet is bad, your electricity cuts, and your phone is old. That is not a problem: it is the design. Every lesson exists in three forms: WRITTEN (inside this app, works with zero signal), AUDIO (one MP3 you download once and replay forever), and VIDEO (recorded by Lucas, added when ready). Rule 1: download once, share many. Rule 2: one phone plus one speaker equals one classroom. Rule 3: if a class call drops, the kit still teaches. Your local coordinator downloads the weekly kit and passes it by Bluetooth or ShareIt. Nobody waits for signal to learn.",
+        da:"این کورس فرض می‌کند انترنت شما ضعیف است، برق قطع می‌شود و تلفن‌تان کهنه است. این مشکل نیست: خودِ طرح همین است. هر درس به سه شکل وجود دارد: نوشتاری (داخل این اپ، با صفر سیگنال کار می‌کند)، صوتی (یک MP3 که یک بار دانلود می‌کنید و برای همیشه می‌شنوید) و ویدیویی (ضبط لوکاس، وقتی آماده شد اضافه می‌شود). قانون ۱: یک بار دانلود کن، به خیلی‌ها برسان. قانون ۲: یک تلفن به‌علاوه یک اسپیکر برابر است با یک صنف. قانون ۳: اگر تماس صنف قطع شد، کیت باز هم درس می‌دهد. هماهنگ‌کننده محلی کیت هفتگی را دانلود می‌کند و با بلوتوث یا ShareIt می‌رساند. هیچ‌کس برای سیگنال منتظر نمی‌ماند."},
+  quiz:[{q:{en:"What is Rule 1 of this course?",da:"قانون ۱ این کورس چیست؟"},a:[{en:"Stream every lesson",da:"هر درس را استریم کن"},{en:"Download once, share many",da:"یک بار دانلود، به خیلی‌ها برسان"},{en:"Buy a better phone",da:"تلفن بهتر بخر"}],c:1},
+        {q:{en:"What do you need for a speaker-class?",da:"برای یک صنف اسپیکری چه لازم است؟"},a:[{en:"One phone, one speaker, a room",da:"یک تلفن، یک اسپیکر، یک اتاق"},{en:"Fiber internet",da:"انترنت فایبر"},{en:"A laptop per student",da:"یک لپ‌تاپ فی شاگرد"}],c:0}],
+  ex:{en:["Write down the 3 rules of the course from memory.","List 3 classmates you will share Kit 01 with, and the day you will meet."],
+      da:["سه قانون کورس را از حفظ بنویسید.","نام ۳ هم‌صنفی را بنویسید که کیت ۰۱ را با آنها شریک می‌کنید و روز دیدار را مشخص کنید."]}},
+ {id:"m0l2",t:{en:"0.2 Inside a kit, and how to pass it",da:"۰.۲ داخل یک کیت و روش پاس‌کردن آن"},video:null,audio:null,
+  text:{en:"A weekly kit is one ZIP file under 10 MB. Inside: lesson.pdf (printable, black and white), lesson.mp3 (32 kbps mono), quiz.txt (10 questions with answers at the end), and notes.txt (what the voice class covered). Names never change format: KIT02.zip, KIT03.zip. When you receive a kit, check two things: the size is under 10 MB, and the file opens. Then pass it to at least two people the same week, by Bluetooth, ShareIt, or a USB stick. A kit that stops moving is a kit that teaches nobody. The chain is the classroom.",
+        da:"یک کیت هفتگی یک فایل ZIP کمتر از ۱۰ MB است. داخل آن: lesson.pdf (قابل چاپ، سیاه‌وسفید)، lesson.mp3 (۳۲ کیلوبیت مونو)، quiz.txt (۱۰ سوال با جواب‌ها در آخر) و notes.txt (خلاصه صنف صوتی). نام‌ها هیچ‌وقت شکل خود را عوض نمی‌کنند: KIT02.zip، KIT03.zip. وقتی کیتی می‌گیرید دو چیز را چک کنید: حجم کمتر از ۱۰ MB و باز شدن فایل. بعد در همان هفته به حداقل دو نفر برسانید — با بلوتوث، ShareIt یا یک USB. کیتی که حرکت نکند به هیچ‌کس درس نمی‌دهد. زنجیر، خودِ صنف است."},
+  quiz:[{q:{en:"Maximum size of a weekly kit?",da:"حجم اعظمی یک کیت هفتگی؟"},a:[{en:"10 MB",da:"۱۰ MB"},{en:"500 MB",da:"۵۰۰ MB"},{en:"1 GB",da:"۱ GB"}],c:0},
+        {q:{en:"After receiving a kit you should…",da:"بعد از گرفتن کیت باید…"},a:[{en:"Keep it private",da:"آن را خصوصی نگه دارید"},{en:"Pass it to 2+ people same week",da:"همان هفته به ۲+ نفر برسانید"},{en:"Delete it",da:"آن را پاک کنید"}],c:1}],
+  ex:{en:["Draw the sharing chain: you → 2 people → 4 people. How many learners after 3 hops?","Practice sending a 5 MB file by Bluetooth to a friend and time it."],
+      da:["زنجیر شریک‌سازی را رسم کنید: شما ← ۲ نفر ← ۴ نفر. بعد از ۳ پرش چند شاگرد دارید؟","یک فایل ۵ MB را با بلوتوث به یک دوست بفرستید و زمان آن را بگیرید."]}},
+ {id:"m1",skip:1,t:{en:"Module 1 — How a defender thinks",da:"بخش ۱ — طرز تفکر یک مدافع"},lessons:[
+  {id:"m1l1",t:{en:"1.1 What we protect: the CIA triad",da:"۱.۱ آنچه محافظت می‌کنیم: مثلث CIA"},video:"v02",audio:"a01",
+   text:{en:"Security protects three things. Confidentiality: only the right people see the data. Example: a clinic's patient list. Integrity: nobody changes the data silently. Example: a shop's price list or a student's grades. Availability: the system works when needed. Example: a pharmacy's ordering phone during a power cut. Every decision you will ever make in cybersecurity is a trade between these three. When something breaks, ask: which one of the three failed? Write the answer down. That habit alone puts you ahead of most beginners.",
+         da:"امنیت از سه چیز محافظت می‌کند. محرمیت: تنها افراد درست داده را می‌بینند؛ مثال: لیست مریضان یک کلینیک. درستی: هیچ‌کس بی‌سر و صدا داده را تغییر نمی‌دهد؛ مثال: لیست قیمت یک دکان یا نمرات یک شاگرد. دسترسی‌پذیری: سیستم وقتی لازم است کار می‌کند؛ مثال: تلفن سفارشات دواخانه در وقت قطعی برق. هر تصمیمی که در سایبری می‌گیرید معامله‌ای میان این سه است. وقتی چیزی خراب می‌شود بپرسید: کدام‌یک از سه ناکام شد؟ جواب را بنویسید. همین یک عادت شما را از اکثر مبتدی‌ها جلو می‌اندازد."},
+   quiz:[{q:{en:"A stranger reads a patient list. Which property failed?",da:"یک غریبه لیست مریضان را می‌خواند. کدام خاصیت ناکام شد؟"},a:[{en:"Integrity",da:"درستی"},{en:"Confidentiality",da:"محرمیت"},{en:"Availability",da:"دسترسی‌پذیری"}],c:1},
+         {q:{en:"Grades changed silently by an intruder break…",da:"نمرات بی‌سر و صدا توسط نفوذگر تغییر می‌کند…"},a:[{en:"Integrity",da:"درستی"},{en:"Availability",da:"دسترسی‌پذیری"},{en:"Confidentiality",da:"محرمیت"}],c:0},
+         {q:{en:"The system is down during exam week. Which property failed?",da:"سیستم در هفته امتحان از کار می‌افتد. کدام خاصیت ناکام شد؟"},a:[{en:"Availability",da:"دسترسی‌پذیری"},{en:"Integrity",da:"درستی"},{en:"Confidentiality",da:"محرمیت"}],c:0}],
+   ex:{en:["Name 3 data items in your university and tag each with C, I or A as most critical.","Describe one real situation this month where one of the three failed."],
+       da:["سه مورد داده در پوهنتون خود نام ببرید و هر یک را با C، I یا A علامت بزنید.","یک وضعیت واقعی این ماه را توصیف کنید که یکی از این سه ناکام شد."]}},
+  {id:"m1l2",t:{en:"1.2 Threat, vulnerability, risk: three words",da:"۱.۲ تهدید، ضعف، خطر: سه واژه"},video:"v03",audio:"a02",text:{en:"A vulnerability is a weakness: a phone with no lock screen. A threat is someone or something that can use it: a curious stranger, a thief, a fake app. A risk is what you actually lose when threat meets vulnerability: your accounts, your photos, your friends' contacts. Formula to remember: RISK = THREAT × VULNERABILITY × VALUE. Fix the cheapest of the three. Usually the vulnerability is cheapest: a lock screen costs zero. Never argue about scary threats while free fixes stay unfixed. Defenders are not people who know everything; they are people who fix the cheap things first, every week.",da:null},
+   quiz:[{q:{en:"No lock screen on a shared phone is a…",da:"نبودن لاک‌اسکرین در تلفن مشترک یک … است"},a:[{en:"Threat",da:"تهدید"},{en:"Vulnerability",da:"ضعف"},{en:"Risk",da:"خطر"}],c:1},
+         {q:{en:"RISK = …",da:"خطر = …"},a:[{en:"Threat × Vulnerability × Value",da:"تهدید × ضعف × ارزش"},{en:"Luck × Time",da:"قسمت × زمان"},{en:"Money × Tools",da:"پول × ابزار"}],c:0}],
+   ex:{en:["List 5 vulnerabilities on the devices in your home right now.","For each, write the free fix and the value it protects."],da:null}},
+  {id:"m1l3",t:{en:"1.3 Secrets hygiene: passwords and keys",da:"۱.۳ بهداشت رمزها: پاسوردها و کلیدها"},video:"v04",audio:"a03",text:{en:"Your secrets are doors. A passphrase of four random words ('blue river table song') beats 'kabul123' by years of guessing time and is easier to remember. Never reuse one secret across two services: one leak becomes many leaks. Write your master passphrase nowhere digital; if you must write it, paper, folded, hidden at home — paper cannot be hacked from far away. Where SMS codes exist, turn them on. When a service asks 'security question', answer with a random word stored in your paper, not your mother's name: those answers are public in small communities. Change secrets after any shared-device period, not on a calendar.",da:null},
+   quiz:[{q:{en:"Best password style for humans?",da:"بهترین سبک رمز برای انسان؟"},a:[{en:"4 random words",da:"۴ کلمه تصادفی"},{en:"Name+birthyear",da:"نام + سال تولد"},{en:"'123456' with a capital",da:"«123456» با حرف کلان"}],c:0},
+         {q:{en:"Why not reuse one password everywhere?",da:"چرا یک رمز را همه‌جا تکرار نکنیم؟"},a:[{en:"It is ugly",da:"زشت است"},{en:"One leak becomes many leaks",da:"یک نشت، نشت‌های زیاد می‌شود"},{en:"It expires",da:"منقضی می‌شود"}],c:1}],
+   ex:{en:["Create one 4-word passphrase and type it 3 times to feel it.","Write your paper-backup plan: where, folded how, who never sees it."],da:null}},
+  {id:"m1l4",t:{en:"1.4 Phishing and social engineering",da:"۱.۴ فیشینگ و مهندسی اجتماعی"},video:"v05",audio:"a04",text:{en:"Phishing is theft by story, not by code. The classic bait in our region: a scholarship, a prize, a job, a relative in trouble, a 'verify your account' urgency. Five red flags: urgency ('today only'), secrecy ('don't tell anyone'), emotion (fear or greed), a link or file you didn't expect, and a sender who avoids a second channel. The defender's rule: VERIFY ON ANOTHER CHANNEL. If a message claims to be the university, walk to the university. If a friend asks money by chat, call the friend's voice. Scammers hate second channels because their story lives in one channel only. Your doubt is not rudeness; it is protocol.",da:null},
+   quiz:[{q:{en:"A message says 'reply today or lose the scholarship'. Red flag?",da:"پیام می‌گوید «امروز جواب وگرنه بورسیه می‌رود». پرچم سرخ؟"},a:[{en:"Urgency",da:"عجله"},{en:"Good grammar",da:"گرامر خوب"},{en:"Official logo",da:"لوگوی رسمی"}],c:0},
+         {q:{en:"Best defense against a chat asking money?",da:"بهترین دفاع در برابر چت پول‌خواه؟"},a:[{en:"Reply fast",da:"زود جواب دادن"},{en:"Call the person's voice",da:"زنگ زدن به صدای خود شخص"},{en:"Forward to friends",da:"فوروارد به دوستان"}],c:1}],
+   ex:{en:["Collect 3 real suspicious messages from family phones; mark the red flags.","Write your family's second-channel rule in one sentence and post it at home."],da:null}},
+  {id:"m1l5",t:{en:"1.5 Backups, updates, and the patch mindset",da:"۱.۵ بک‌آپ، به‌روزرسانی و ذهنیت وصله"},video:"v06",audio:"a05",text:{en:"Backups offline-style: 3 copies, 2 kinds of place, 1 away from home. With one USB stick: copy your work, keep the stick in your bag not on the desk, and leave one copy at a relative's house. Test a restore once a month: a backup never restored is a rumor. Updates: browsers and WhatsApp fixes are mostly security fixes; delaying them is leaving the door open with a sign. On limited data, update over the university Wi-Fi or a friend's hotspot, once a week, on a fixed day. The patch mindset: small boring maintenance beats heroic recovery. Professionals are not faster at fixing disasters; they are stricter at preventing them.",da:null},
+   quiz:[{q:{en:"3-2-1 backup means…",da:"بک‌آپ ۳-۲-۱ یعنی…"},a:[{en:"3 copies, 2 places, 1 off-site",da:"۳ کپی، ۲ جا، ۱ بیرون از خانه"},{en:"3 passwords, 2 phones, 1 email",da:"۳ رمز، ۲ تلفن، ۱ ایمیل"},{en:"3 days, 2 weeks, 1 month",da:"۳ روز، ۲ هفته، ۱ ماه"}],c:0},
+         {q:{en:"When to update apps on limited data?",da:"با دیتای محدود کِی اپ‌ها را به‌روز کنیم؟"},a:[{en:"Never",da:"هیچ‌وقت"},{en:"Fixed weekly day on free Wi-Fi",da:"روز ثابت هفتگی با وای‌فای آزاد"},{en:"Every hour",da:"هر ساعت"}],c:1}],
+   ex:{en:["Make your 3-2-1 with what you own today; write where each copy lives.","Set your weekly update day and name the alarm PATCH."],da:null}}]}]}];
+const GLOSS=[["Confidentiality","Only the right people see the data","محرمیت"],
+["Integrity","Data is not changed silently","درستی / تمامیت"],
+["Availability","The system works when needed","دسترسی‌پذیری"],
+["Vulnerability","A weakness that can be used","ضعف / آسیب‌پذیری"],
+["Threat","Someone/something that can use a weakness","تهدید"],
+["Risk","What you lose when threat meets vulnerability","خطر"],
+["Passphrase","4+ random words used as a password","عبارت رمزی"],
+["Phishing","Theft by story: fake messages that trick you","فیشینگ"],
+["Backup","A copy you can restore from","نسخه پشتیبان"],
+["Patch","An update that fixes a security hole","وصله امنیتی"]];
+/* ===== ESTADO ===== */
+const LS="cf_progress_v1";
+let P=load();function load(){try{return JSON.parse(localStorage.getItem(LS))||{done:{},quiz:{}}}catch(e){return{done:{},quiz:{}}}}
+function save(){localStorage.setItem(LS,JSON.stringify(P));}
+let view="home",cur=null;
+const $=id=>document.getElementById(id);
+const vid=id=>VIDEOS.find(v=>v.id===id);
+const aud=id=>AUDIOS.find(a=>a.id===id);
+function vslot(v){if(!v)return "";return '<div class="vslot">🎬 '+T("vslot")+' — '+v.title+'<br><span class="tag '+(v.file?"done":"pend")+'">'+(v.file?T("ready"):T("waiting"))+'</span>'+(v.file?'<video controls src="'+v.file+'"></video>':"")+'</div>';}
+function aslot(a){if(!a)return "";return '<div class="aslot">🔊 '+T("aslot")+' — '+a.title+(a.file?'<br><audio controls src="'+a.file+'" style="width:100%;margin-top:6px"></audio>':'<br><span class="tag pend">'+T("mp3")+'</span>')+'</div>';}
+function allLessons(){let out=[];COURSE.forEach(m=>m.lessons.forEach(l=>out.push(l)));return out;}
+/* ===== VISTAS ===== */
+function home(){const tot=allLessons().length;const done=Object.keys(P.done).length;
+ return '<div class="card"><h1>Cyber Foundations</h1><p class="mut">'+(L==="da"?"کورس آفلاین سایبری — حلقه مطالعاتی کابل · هماهنگ‌کننده: احمد شاه نظری · نویسنده: لوکاس گوزمان":"Offline-first course · Kabul study circle · coordinator: Ahmad Shah Nazari · author: Lucas Guzmán")+'</p>'+
+ '<h2>'+T("progress")+'</h2><p><b>'+done+' / '+tot+'</b> '+T("done")+'</p><div class="row"><button class="btn" data-a="go" data-v="lessons">📚 '+T("lessons")+'</button><button class="btn gh" data-a="report">📤 '+T("report")+'</button></div></div>'+
+ '<div class="card"><h2>'+T("howto")+'</h2><ul><li>'+T("use1")+'</li><li>'+T("use2")+'</li><li>'+T("use3")+'</li><li>'+T("use4")+'</li></ul></div>'+
+ '<div class="card"><h2>'+T("week")+'</h2><ul><li>'+T("wk1")+'</li><li>'+T("wk2")+'</li><li>'+T("wk3")+'</li></ul></div>';}
+function lessons(){let h='<div class="card"><h1>'+T("lessons")+'</h1><p class="mut">'+T("openL")+'</p></div>';
+ COURSE.forEach(m=>{h+='<div class="card"><h2>'+pk(m.t)+'</h2>';m.lessons.forEach(l=>{h+='<button class="btn gh" style="text-align:start" data-a="open" data-id="'+l.id+'">'+(P.done[l.id]?"✅":"⬜")+' '+pk(l.t)+'</button>';});h+='</div>';});return h;}
+function lesson(id){const l=allLessons().find(x=>x.id===id);if(!l)return home();cur=id;
+ const daMiss=L==="da"&&!l.text.da;
+ let h='<div class="card"><button class="btn gh noprint" data-a="go" data-v="lessons">'+T("back")+'</button><h1>'+pk(l.t)+'</h1>'+
+ (daMiss?'<div class="pend-note">🕌 '+T("pending")+'</div>':"")+
+ '<p style="margin-top:8px">'+(daMiss?l.text.en:pk(l.text))+'</p>'+aslot(l.audio?aud(l.audio):null)+vslot(l.video?vid(l.video):null)+
+ '<div class="quiz noprint"><h3>'+T("quiz")+'</h3>'+l.quiz.map((q,i)=>'<div class="q">'+(i+1)+'. '+pk(q.q)+'</div>'+q.a.map((op,j)=>'<button data-a="quiz" data-l="'+l.id+'" data-q="'+i+'" data-o="'+j+'">'+pk(op)+'</button>').join("")).join("")+'</div>'+
+ '<div class="row noprint"><button class="btn" data-a="done" data-id="'+l.id+'">'+(P.done[l.id]?T("completed"):T("mark"))+'</button></div></div>'+
+ '<div class="card noprint"><h2>'+T("wb")+'</h2><ul>'+((l.ex&&pk(l.ex)!=="")?(L==="da"&&l.ex.da?l.ex.da:l.ex.en):l.ex.en).map(e=>"<li>"+e+"</li>").join("")+'</ul><button class="btn gh" data-a="go" data-v="workbook">🖨 '+T("print")+'</button></div>';
+ return h;}
+function workbook(){let h='<div class="card"><h1>'+T("workbook")+'</h1><p class="mut">'+(L==="da"?"سیاه‌وسفید، مناسب A4. جواب‌ها پنهان تا زمانی که بزنید «نمایش جواب‌ها».":"Black & white, A4 friendly. Answers hidden until you tap Show answers.")+'</p><button class="btn noprint" onclick="window.print()">🖨 '+T("print")+'</button> <button class="btn gh noprint" data-a="ans">👁 '+T("ans")+'</button></div>';
+ allLessons().forEach(l=>{h+='<div class="card"><h2>'+pk(l.t)+'</h2><ul>'+((L==="da"&&l.ex.da)?l.ex.da:l.ex.en).map((e,i)=>"<li><b>E"+(i+1)+".</b> "+e+"</li>").join("")+'</ul><div class="ansbox" style="display:none"><h3>'+(L==="da"?"جواب‌ها / راهنما":"Answers / guide")+'</h3><p class="mut">'+(L==="da"?"در صنف اسپیکری بحث کنید؛ جواب یگانه وجود ندارد. دلیل‌ها را مقایسه کنید، نه کلمه‌ها.":"Discuss in speaker-class; there is no single correct answer. Compare reasoning, not words.")+'</p></div></div>';});
+ h+='<div class="card"><h2>'+T("gloss")+'</h2><table class="gloss">'+GLOSS.map(g=>"<tr><td><b>"+g[0]+"</b></td><td>"+g[1]+"</td><td>"+g[2]+"</td></tr>").join("")+"</table></div>";
+ return h;}
+function kits(){const K=[{n:"KIT00",t:{en:"Course app + Module 0 (this file)",da:"اپ کورس + بخش ۰ (همین فایل)",},s:"<3 MB"},{n:"KIT01",t:{en:"Module 1 lessons 1.1-1.2 + audio + quiz",da:"بخش ۱ درس‌های ۱.۱-۱.۲ + صوت + آزمون"},s:"<10 MB"},{n:"KIT02",t:{en:"Module 1 lessons 1.3-1.5 + audio + quiz",da:"بخش ۱ درس‌های ۱.۳-۱.۵ + صوت + آزمون"},s:"<10 MB"}];
+ let h='<div class="card"><h1>'+T("kitsT")+'</h1><p class="mut">'+T("kitsSub")+'</p></div>';
+ K.forEach(k=>{h+='<div class="card"><h2>📦 '+k.n+' <span class="tag">'+k.s+'</span></h2><p>'+pk(k.t)+'</p><button class="btn gh" data-a="share" data-n="'+k.n+'">📲 '+T("share")+'</button></div>';});
+ h+='<div class="card"><h2>'+T("protocol")+'</h2><ul><li>'+(L==="da"?"فرستنده و گیرنده: بلوتوث روشن، صفحه‌ها بیدار.":"Sender and receiver: Bluetooth ON, screens awake.")+'</li><li>'+(L==="da"?"ZIP را بفرستید، نه فایل‌های باز شده.":"Send the ZIP, not extracted files.")+'</li><li>'+(L==="da"?"گیرنده چک می‌کند: حجم زیر ۱۰ MB و باز شدن درست.":"Receiver checks: size under 10 MB, opens fine.")+'</li><li>'+(L==="da"?"گیرنده همان هفته به ۲ نفر دیگر می‌رساند.":"Receiver passes to 2 more people same week.")+'</li></ul></div>';
+ return h;}
+function videos(){let h='<div class="card"><h1>'+T("lib")+'</h1><p class="mut">'+T("libSub")+'</p></div>';
+ VIDEOS.forEach(v=>{h+='<div class="card">'+vslot(v)+'</div>';});return h;}
+/* ===== RENDER ===== */
+function render(){document.documentElement.lang=L;document.documentElement.dir=(L==="da")?"rtl":"ltr";
+ $("langB").textContent=(L==="da")?"EN":"دری";
+ $("netst").textContent=navigator.onLine?T("online"):T("offline");
+ const V={home,lessons,workbook,kits,videos};
+ $("app").innerHTML=(view==="lesson")?lesson(cur):V[view]();
+ $("nav").innerHTML=[["home","🏠",T("home")],["lessons","📚",T("lessons")],["workbook","📝",T("workbook")],["kits","📦",T("kits")],["videos","🎬",T("videos")]].map(n=>'<button data-a="go" data-v="'+n[0]+'" class="'+(view===n[0]?"on":"")+'"><span class="i">'+n[1]+"</span>"+n[2]+"</button>").join("");}
+$("langB").addEventListener("click",()=>{L=(L==="en")?"da":"en";localStorage.setItem("cf_lang",L);render();});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+ if(a==="go"){view=b.dataset.v;cur=null;render();window.scrollTo(0,0);}
+ if(a==="open"){view="lesson";cur=b.dataset.id;render();window.scrollTo(0,0);}
+ if(a==="done"){P.done[b.dataset.id]=1;save();render();}
+ if(a==="quiz"){const l=b.dataset.l,q=+b.dataset.q,o=+b.dataset.o;const LE=allLessons().find(x=>x.id===l);
+  const good=LE.quiz[q].c===o;b.classList.add(good?"ok":"bad");P.quiz[l+"_"+q]=good?1:0;save();}
+ if(a==="ans"){document.querySelectorAll(".ansbox").forEach(d=>d.style.display=d.style.display==="none"?"block":"none");}
+ if(a==="report"){const tot=allLessons().length;const done=Object.keys(P.done).length;
+  const txt="Cyber Foundations progress ("+L+"): "+done+"/"+tot+" lessons. Quizzes correct: "+Object.values(P.quiz).filter(v=>v).length+". — "+new Date().toLocaleDateString();
+  if(navigator.clipboard)navigator.clipboard.writeText(txt);alert(T("copied")+"\n\n"+txt);}
+ if(a==="share"){const t=(L==="da"?"روش شریک‌سازی ":"How to share ")+b.dataset.n+(L==="da"?": ۱) بلوتوث/ShareIt روشن در هر دو تلفن. ۲) ZIP را به‌صورت فایل بفرستید. ۳) گیرنده حجم زیر ۱۰ MB و باز شدن را چک کند. ۴) گیرنده همان هفته به ۲ نفر برساند. زنجیر = صنف.":": 1) Bluetooth/ShareIt ON both phones. 2) Send the ZIP as file. 3) Receiver checks size <10 MB and opens it. 4) Receiver passes to 2 people this week. Chain = classroom.");
+  if(navigator.clipboard)navigator.clipboard.writeText(t);alert(t);}
+});
+window.addEventListener("online",render);window.addEventListener("offline",render);
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
